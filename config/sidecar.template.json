@@ -1,0 +1,18 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ={{CRON_TZ}} */5 * * * *",
+    "{{PYTHON_EXE}}",
+    "-B",
+    "{{GEMINI_CONFIG_DIR}}/tools/auto_iterate/sidecar_gate.py"
+  ],
+  "restart_policy": "always",
+  "display_name": "Auto-Iterate Watchdog Keepalive",
+  "description": "Every 5 minutes, runs a pure-Python zero-token pre-gate to check for active /iterate tasks whose watchdog died after a server restart. Exits immediately (0 conversations, 0 tokens) when idle or healthy; revives watchdogs directly at zero tokens when possible, with cooldown-bounded flash_lite fallback.",
+  "agent_permissions": {
+    "access_grants": [
+      "command(python -B {{GEMINI_CONFIG_DIR}}/tools/auto_iterate.py)",
+      "command({{PYTHON_EXE}} -B {{GEMINI_CONFIG_DIR}}/tools/auto_iterate.py)"
+    ]
+  }
+}
